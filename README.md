@@ -4,6 +4,8 @@ Clamshell for Mac is a $9.99 menu bar app that keeps an Apple Silicon MacBook aw
 
 Clamshell is a closed-source, paid app. This repository holds its public issue tracker, changelog and documentation. It contains no app source code. Download the app from [clamshell.dev](https://clamshell.dev), Setapp or Homebrew.
 
+Install with Homebrew: `brew install --cask clamshell`. It starts a 7-day free trial with no card; after that it is $9.99 once.
+
 [![Latest release](https://img.shields.io/github/v/release/matyasrathonyi/clamshell-for-mac?label=version)](https://github.com/matyasrathonyi/clamshell-for-mac/releases)
 ![macOS 14 or later](https://img.shields.io/badge/macOS-14%2B-black)
 ![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-required-black)
