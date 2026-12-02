@@ -1,0 +1,20 @@
+{
+  "name": "clamshell-for-mac",
+  "interface": {
+    "displayName": "Clamshell for Mac"
+  },
+  "plugins": [
+    {
+      "name": "clamshell",
+      "source": {
+        "source": "local",
+        "path": "./plugins/clamshell"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

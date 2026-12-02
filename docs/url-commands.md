@@ -1,5 +1,8 @@
 # Clamshell URL commands
 
+From version 2.1.0 Clamshell also has a `clamshell` command (`arm`, `disarm`, `status`) that waits for the answer and prints the result. Agents and scripts should prefer it; see [agents.md](agents.md). The URLs below keep working.
+
+
 Clamshell for Mac answers a small set of `clamshell://` URLs, so scripts, coding agents, launchers and Shortcuts can arm and disarm it. Open them with `open` in Terminal, from any app that opens links, or with the Open URLs action in Shortcuts.
 
 This page covers Clamshell 2.0 and later.

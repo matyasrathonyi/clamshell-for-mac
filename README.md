@@ -50,14 +50,38 @@ Version 2.0 adds optional agent modules, one switch each in Settings:
 - **Agent Screen**: agents can use the screen with the lid closed (off by default).
 - **Agent Light**: your agents' state on a light you can see across the room.
 
-Agents and scripts can also arm and disarm Clamshell directly:
+- **Arm While Agents Work**: Clamshell arms by itself while an agent is working or waiting on you, so you can just close the lid.
+
+Agents and scripts can also arm and disarm Clamshell with the `clamshell` command (version 2.1.0 and later), which prints the result and exits nonzero if arming was refused:
 
 ```sh
-open "clamshell://arm"      # before a long job
-open "clamshell://disarm"   # when it is done
+/Applications/Clamshell.app/Contents/Helpers/clamshell arm      # before a long job
+/Applications/Clamshell.app/Contents/Helpers/clamshell disarm   # when it is done
+/Applications/Clamshell.app/Contents/Helpers/clamshell status   # armed, disarmed, paused or restore pending
 ```
 
+A Homebrew install also puts `clamshell` on your PATH. In the Setapp edition the app is in `/Applications/Setapp`. Older versions take `open "clamshell://arm"` and `open "clamshell://disarm"`.
+
 See [docs/agents.md](docs/agents.md) for an agent-ready guide and [docs/url-commands.md](docs/url-commands.md) for every URL command.
+
+### Agent skill and plugins
+
+This repository is also an agent skill, a Claude Code plugin and a Codex plugin. They teach your agent to find or install Clamshell, arm it before you close the lid, tell you when arming is refused, and disarm when the work is done. The skill is [skills/clamshell-lid-closed/SKILL.md](skills/clamshell-lid-closed/SKILL.md).
+
+```sh
+# Claude Code, Codex, Cursor and other agents that read SKILL.md
+npx skills add matyasrathonyi/clamshell-for-mac
+
+# Claude Code plugin
+claude plugin marketplace add matyasrathonyi/clamshell-for-mac
+claude plugin install clamshell@clamshell-for-mac
+
+# Codex plugin
+codex plugin marketplace add matyasrathonyi/clamshell-for-mac
+codex plugin add clamshell@clamshell-for-mac
+```
+
+The skill and plugins are free. They need the Clamshell app, which they help you install.
 
 ## Modules
 

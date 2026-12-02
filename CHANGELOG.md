@@ -4,6 +4,33 @@ User-facing changes to Clamshell for Mac. This file mirrors the app's own change
 
 Earlier 1.x versions are listed on [clamshell.dev/changelog](https://clamshell.dev/changelog).
 
+## [2.1.0] - 2026-11-30
+
+### Added
+
+- New module, Arm While Agents Work: while one of your AI agents is working or waiting on you, Clamshell arms by itself, so you can just close the lid and the work keeps going, plugged in or on battery. When your agents stop, your Mac sleeps normally about 2 minutes later. An agent waiting on you counts for 15 minutes and each agent for 4 hours at most. Turn it on in Settings > Modules > Agents.
+- AI agents and scripts can now arm and disarm Clamshell with a command and get the result back. Run `/Applications/Clamshell.app/Contents/Helpers/clamshell arm`, `disarm` or `status` (in the Setapp edition the app is in `/Applications/Setapp`). If Clamshell does not arm, for example because the Mac is too hot, the command says why and exits with an error, so an agent knows before you close the lid. `--help` lists everything, and the same text is in the app as `Contents/Resources/AGENTS.md`.
+- Settings > General has a new Copy button under Support. It copies one sentence you can paste into Claude Code, Codex or any other agent, so it remembers how to arm and disarm Clamshell.
+- Clamshell now speaks Simplified Chinese. It follows your Mac's language, in both the direct and Setapp editions.
+- If your Mac locks with the lid closed while one of your AI agents is working or waiting on you, and Agent Screen is off, Clamshell tells you once, the next time you open the lid, that Agent Screen leaves your Mac unlocked while the lid is closed so agents that use the screen or your apps keep working. The notification has a button that opens Agent Screen in Settings.
+
+### Changed
+
+- Updates now install by themselves. Clamshell already downloaded them in the background, but they only installed when Clamshell quit, which a menu bar app rarely does. With Install updates automatically on in Settings > General, Clamshell now restarts itself to install a downloaded update, but only at a safe moment: it is not armed, no automatic arm is paused or waiting, the lid is open, no Clamshell window or menu is open, no module or AI agent it follows is busy, you have not used your Mac for a few minutes, and no video, presentation or full-screen app is in front. It comes back as it was: not armed, with your settings, and with no window, notification or sound. If an update could not install this way for 7 days, Clamshell shows it to you, and updates marked critical are offered right away.
+- When an update is ready, Settings > General says so, with a button that restarts Clamshell to install it now. If Clamshell is armed, turn it off first. If restarting would turn Clamshell on again, for example because you paused an automatic arm, the update installs later. You can close it for that update or choose not to see it again. If Install updates automatically is on, Check for Updates in Settings > About takes you there too.
+- Checking for and downloading updates can no longer be turned off. If you had turned automatic updates off, Install updates automatically stays off for you: updates still download, and they install when you quit Clamshell or press Restart to install.
+- If you first installed Clamshell from version 2.0.5 on, its anonymous usage counts now also count which modules you turn on, and once a week which ones are still on. A module you made yourself is counted only as "custom", never by its name. These counts carry no ID. To turn them off, go to Settings > About and switch off Send anonymous usage counts under Privacy.
+- If you turn on Agent Screen from now on, it keeps the built-in display on, black and unlocked, until you open the lid. This uses more battery for as long as the lid is closed, and your Mac stays unlocked behind the closed lid until you open it, then locks. To have the display turn off when your agents stop, choose "turns off" in Agent Screen's description in Settings > Modules. Restore Defaults also sets it to stay on. Agent Screen itself stays off until you turn it on.
+- If you already use Agent Screen, it still turns the display off when your agents stop, and now it follows all of your agents (below). If you had chosen "stays on", it stays on.
+- With "turns off", Agent Screen now keeps the display on while any of your AI agents is working or waiting on you, not only while one uses the screen, a browser or a preview, so agents that drive apps through commands keep working too. An agent waiting on you counts for 15 minutes and each agent for 4 hours at most, as in Arm While Agents Work. An agent that has shown no activity for 30 minutes no longer counts.
+
+### Fixed
+
+- With an external display connected in extended mode, closing the lid could briefly show the closing animation on that display. The animation now stays on the built-in display and ends just before the lid shuts.
+- With Agent Screen on, connecting a display while the lid was closed could show your desktop unlocked on it until you opened the lid. Your Mac now locks when the display connects.
+- Turning Agent Screen off while it kept the screen with the lid closed, for example from a script, left your Mac unlocked until you opened the lid. It now locks and turns the display off right away. Switching to "turns off" at that point starts following your agents from then on.
+- With Agent Screen on, if your last external display went away while the lid was closed, for example a monitor unplugged or turned off overnight, your Mac locked and turned its displays off, and agents and scripts using the screen stopped. Now Agent Screen decides, just as when you close the lid with no other display: while it keeps the screen, your Mac stays unlocked for them and locks when the display turns off or when you open the lid.
+
 ## [2.0.6] - 2026-11-23
 
 ### Fixed

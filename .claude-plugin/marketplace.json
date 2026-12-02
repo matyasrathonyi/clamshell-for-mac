@@ -1,0 +1,16 @@
+{
+  "name": "clamshell-for-mac",
+  "description": "Claude Code plugin for keeping a MacBook awake with the lid closed by checking status, arming before a long run, explaining refusals, and disarming when done; requires the Clamshell for Mac app (paid, free 7-day trial, Apple Silicon MacBook, macOS 14 or later).",
+  "owner": {
+    "name": "Matyas Rathonyi",
+    "email": "hello@clamshell.dev",
+    "url": "https://clamshell.dev"
+  },
+  "plugins": [
+    {
+      "name": "clamshell",
+      "source": "./plugins/clamshell",
+      "category": "productivity"
+    }
+  ]
+}

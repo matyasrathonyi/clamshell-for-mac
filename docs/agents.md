@@ -20,18 +20,25 @@ Or download it from [clamshell.dev](https://clamshell.dev), or install it from S
 
 ## Arm around a long job
 
+Clamshell 2.1.0 and later include a `clamshell` command. A Homebrew install puts it on the PATH; otherwise it is inside the app:
+
 ```sh
-open "clamshell://arm"
+CLAMSHELL=/Applications/Clamshell.app/Contents/Helpers/clamshell   # Setapp: /Applications/Setapp/Clamshell.app/...
+"$CLAMSHELL" status   # check first: if it is already armed, leave it alone
+"$CLAMSHELL" arm
 # ... the long job ...
-open "clamshell://disarm"
+"$CLAMSHELL" disarm
 ```
 
 Notes for agents:
 
-- `open` returns immediately and reports nothing about the result. Before telling the user to close the lid, ask them to check that the menu bar icon shows Clamshell as armed, or use a shortcut built from the Clamshell Status action (see [url-commands.md](url-commands.md)).
-- Armed with the URL, Clamshell stays on until it is disarmed. Disarm when the job ends so the Mac sleeps normally again.
-- On the Setapp edition, the scheme is `clamshell-setapp://` instead of `clamshell://`.
-- Arming can be declined, for example when the trial has ended or the Mac is too hot. The full list is in [url-commands.md](url-commands.md).
+- Each command waits for Clamshell's answer and prints one line. Exit code 0 means done, 1 means Clamshell refused or failed (the line says why, for example the trial has ended or the Mac is too hot), 2 means a usage error, 3 means Clamshell is not running or not answering. `arm` opens Clamshell first if it is not running.
+- `status` prints armed, disarmed, paused or restore pending. `status --json` prints JSON. `--help` prints the full reference, also shipped in the app as `Contents/Resources/AGENTS.md`.
+- If `status` says armed before you arm, the user or a module such as Arm While Agents Work already keeps the Mac awake. Do not arm or disarm that session.
+- When arming is refused, tell the user before they close the lid. Do not retry in a loop.
+- Armed with the command, Clamshell stays on until it is disarmed. Disarm when the job ends so the Mac sleeps normally again.
+- Versions before 2.1.0 take `open "clamshell://arm"` and `open "clamshell://disarm"`. Those return no result, so ask the user to check the menu bar icon before closing the lid. On the Setapp edition the scheme is `clamshell-setapp://`. See [url-commands.md](url-commands.md).
+- The [agent skill](../skills/clamshell-lid-closed/SKILL.md) in this repository covers all of this step by step. Install it with `npx skills add matyasrathonyi/clamshell-for-mac`, or as a Claude Code or Codex plugin (see the [README](../README.md#agent-skill-and-plugins)).
 
 ## Optional agent modules
 
@@ -45,6 +52,7 @@ Clamshell 2.0 adds modules the user can turn on in Settings > Modules. Suggest t
 | Sleep Until Reset | Sleeps through a usage limit and wakes when it resets. |
 | Agent Screen | Lets agents use the screen with the lid closed. Off by default. |
 | Agent Light | Shows the agents' state on a light the user can see across the room. |
+| Arm While Agents Work | Arms Clamshell by itself while an agent is working or waiting on the user, so the lid can close. |
 | Keep Awake | Keeps the Mac awake with the lid open, indefinitely, for a set time or while agents work. |
 
 Agent Light and Sleep Until Reset use a helper the user approves once in Login Items.

@@ -1,0 +1,15 @@
+{
+  "name": "clamshell",
+  "displayName": "Clamshell",
+  "version": "1.0.0",
+  "description": "Lets Claude Code keep an Apple Silicon MacBook awake with the lid closed (no external display, sudo or admin rights) by checking Clamshell's status, arming before a long run or lid close, explaining refusals, and disarming when done. Requires the Clamshell for Mac app (paid, free 7-day trial) on macOS 14 or later.",
+  "author": {
+    "name": "Matyas Rathonyi",
+    "email": "hello@clamshell.dev",
+    "url": "https://clamshell.dev"
+  },
+  "homepage": "https://clamshell.dev/visit/claude-plugin",
+  "repository": "https://github.com/matyasrathonyi/clamshell-for-mac",
+  "license": "CC-BY-4.0",
+  "keywords": ["macos", "macbook", "lid-closed", "keep-awake", "sleep", "clamshell", "long-running", "overnight"]
+}
