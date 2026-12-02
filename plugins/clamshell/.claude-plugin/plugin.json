@@ -10,6 +10,10 @@
   },
   "homepage": "https://clamshell.dev/visit/claude-plugin",
   "repository": "https://github.com/matyasrathonyi/clamshell-for-mac",
+  "privacyPolicyUrl": "https://clamshell.dev/privacy",
+  "termsOfServiceUrl": "https://clamshell.dev/terms",
+  "documentationUrl": "https://github.com/matyasrathonyi/clamshell-for-mac/blob/main/docs/agents.md",
+  "supportUrl": "https://github.com/matyasrathonyi/clamshell-for-mac/issues",
   "license": "CC-BY-4.0",
   "keywords": ["macos", "macbook", "lid-closed", "keep-awake", "sleep", "clamshell", "long-running", "overnight"]
 }
